@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  documentation:
+    name: Documentation (liens internes)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Chaque lien vers un fichier du dépôt doit exister
+        run: |
+          python3 - <<'PYTHON'
+          import re, sys
+          from pathlib import Path
+          erreurs = []
+          for page in Path(".").rglob("*.md"):
+              for lien in re.findall(r"\]\(([^)#\s]+)", page.read_text(encoding="utf-8")):
+                  if "://" not in lien and not (page.parent / lien).exists():
+                      erreurs.append(f"{page} : {lien} introuvable")
+          print("\n".join(erreurs) or "Tous les liens sont valides.")
+          sys.exit(bool(erreurs))
+          PYTHON
+
+  secrets:
+    name: Recherche de secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
