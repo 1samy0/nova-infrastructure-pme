@@ -1,7 +1,7 @@
 # Gestion numérique et documentaire
 
 | Outil | Utilisation |
-|---|---|
+| --- | --- |
 | Microsoft Teams | Stockage des documents finaux, collaboration |
 | Notion | Kanban, backlog, user stories, documentation de suivi |
 | Git (dépôt privé) | Fichiers techniques : configurations, scripts, documentation technique |

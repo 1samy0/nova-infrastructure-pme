@@ -9,7 +9,7 @@ L'entreprise est fictive : Créations Lumineuses Durand.
 ## Ce qu'on a proposé
 
 | Le besoin | L'outil choisi | À quoi il sert |
-|---|---|---|
+| --- | --- | --- |
 | Faire tourner plusieurs serveurs sur une machine | **Proxmox** | Il crée des machines virtuelles |
 | Un seul compte par employé | **Active Directory** | L'annuaire de l'entreprise : comptes, groupes, droits |
 | Partager des fichiers | **Nextcloud** | Comme Google Drive, mais chez nous |
