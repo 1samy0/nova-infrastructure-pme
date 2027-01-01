@@ -1,54 +1,44 @@
-# NOVA – Infrastructure IT pour une PME
+# NOVA
 
-Projet d'équipe ESIEA (semestre 3, Bachelor cybersécurité & infrastructures), réalisé en 2025 sur 6 mois.
+**Le projet en une phrase :** créer toute l'informatique d'une petite entreprise qui n'avait rien, avec des logiciels libres.
 
-Le client fictif, **Créations Lumineuses Durand**, est une petite entreprise sans vraie informatique. Le but du projet :
-lui proposer une infrastructure interne complète, sécurisée et sauvegardée, entièrement en logiciels libres
-et hébergée sur ses propres serveurs.
+Projet d'école (ESIEA, 2025, 6 mois), réalisé à 5. **Mon rôle : administrateur systèmes et réseaux dans l'équipe.**
 
-> Ce dépôt présente le projet et son organisation. Il ne contient pas de code : la configuration a été faite
-> sur les machines virtuelles du projet et n'a pas été versionnée ici.
+L'entreprise est fictive : Créations Lumineuses Durand.
 
-## L'équipe
+## Ce qu'on a proposé
 
-Équipe de 5 étudiants : Jonadab (chef de projet), Samy, Yasmine, Trisha et Yann.
-J'étais **membre de l'équipe** (je n'étais pas le chef de projet).
-
-## Les services prévus
-
-| Besoin de l'entreprise | Solution retenue |
-|---|---|
-| Centraliser les services | Virtualisation avec **Proxmox** |
-| Un seul compte pour tout | **Active Directory** (comptes, groupes, GPO) |
-| Partager des fichiers | **Nextcloud** |
-| Faire des visioconférences | **BigBlueButton** |
-| Sécuriser le réseau et le télétravail | Pare-feu **pfSense** + VPN |
-| Déclarer et suivre les problèmes | Outil de ticketing (**Zammad / OTRS**) |
-| Ne pas perdre de données | Sauvegardes automatisées et tests de restauration |
+| Le besoin | L'outil choisi | À quoi il sert |
+|---|---|---|
+| Faire tourner plusieurs serveurs sur une machine | **Proxmox** | Il crée des machines virtuelles |
+| Un seul compte par employé | **Active Directory** | L'annuaire de l'entreprise : comptes, groupes, droits |
+| Partager des fichiers | **Nextcloud** | Comme Google Drive, mais chez nous |
+| Faire des visios | **BigBlueButton** | Comme Teams, mais chez nous |
+| Se protéger d'Internet | **pfSense** | Le pare-feu, avec un VPN pour le télétravail |
+| Suivre les pannes | **Ticketing** (Zammad / OTRS) | Chaque problème devient un ticket |
+| Ne rien perdre | **Sauvegardes** | Des copies automatiques des données |
 
 ```mermaid
 flowchart LR
-    Internet((Internet)) --> PF[pfSense<br/>pare-feu + VPN]
-    PF --> PX[Hyperviseur Proxmox]
-    PX --> AD[Active Directory]
-    PX --> NC[Nextcloud]
-    PX --> BBB[BigBlueButton]
-    PX --> TK[Ticketing]
-    PX --> BK[Sauvegardes]
-    AD -. comptes .-> NC
-    AD -. comptes .-> TK
+    I((Internet)) --> P[pfSense] --> X[Proxmox]
+    X --> A[Active Directory]
+    X --> N[Nextcloud]
+    X --> B[BigBlueButton]
+    X --> T[Ticketing]
+    X --> S[Sauvegardes]
 ```
 
-## Organisation du projet
+## Comment on a travaillé
 
-- Méthode agile : product backlog avec thèmes, epics et user stories, puis 4 releases
-  (voir [docs/product-backlog.md](docs/product-backlog.md)).
-- Suivi des tâches en kanban sur **Notion**, documents finaux sur **Microsoft Teams**, fichiers techniques sur
-  **Git** (voir [docs/gestion-documentaire.md](docs/gestion-documentaire.md)).
-- Livrables : dossier technique, documentation administrateur et utilisateur, affiche et soutenance.
+- En **méthode agile** : une liste de besoins, découpée en 4 livraisons ([voir la liste](docs/product-backlog.md)).
+- Les tâches sur Notion, les documents sur Teams ([voir l'organisation](docs/gestion-documentaire.md)).
 
-## Ce que ce projet m'a appris
+## Pourquoi il n'y a pas de code ici
 
-- Partir d'un besoin métier (user stories) pour choisir des outils techniques.
-- Comment les services d'une entreprise dépendent les uns des autres (annuaire, réseau, sauvegardes).
-- Travailler en équipe avec un backlog, des releases et un point chaque semaine.
+Les serveurs ont été configurés directement sur les machines virtuelles du projet. Ce dépôt présente le projet et ses documents.
+
+La pipeline est donc toute petite : à chaque modification, GitHub vérifie que les documents sont bien écrits (**lint**).
+
+## L'équipe
+
+Jonadab (chef de projet), Samy, Yasmine, Trisha et Yann.
